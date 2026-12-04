@@ -1,0 +1,4 @@
+*.o
+*.txt
+aoc
+compile_commands.json
