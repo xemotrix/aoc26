@@ -8,14 +8,23 @@
 
 DEFARR(char);
 
-static bool test_mask(int mask_size, char_array_t buf) {
+static int test_mask(int mask_size, const char *input, char break_char) {
   char mask[mask_size + 1];
   memset(mask, 0, mask_size + 1);
 
-  for (int i = 0; i < buf.len; i++) {
-    int mask_char = i % mask_size;
-    char c = buf.elts[i];
+  int n_nls = 0;
+  int i;
+  for (i = 0;; i++) {
+    char c = input[i + n_nls];
+    if (c == break_char)
+      break;
+    if (c == '\n') {
+      i--;
+      n_nls++;
+      continue;
+    }
 
+    int mask_char = i % mask_size;
     if (mask[mask_char] == c)
       continue;
 
@@ -26,51 +35,43 @@ static bool test_mask(int mask_size, char_array_t buf) {
       mask[mask_char] = c;
       continue;
     }
-    return false;
+    return 0;
   }
 
-  return true;
+  return i;
 }
 
-static int find_instr(char_array_t buf) {
+typedef struct {
+  int mask_size;
+  int line_len;
+} line_result_t;
+
+static line_result_t find_instr(const char *input, char break_char) {
   int mask_size = 1;
-  while (!test_mask(mask_size, buf)) {
+  int len;
+  while (!(len = test_mask(mask_size, input, break_char)))
     mask_size++;
-  }
-  return mask_size;
+
+  return (line_result_t){
+      .mask_size = mask_size,
+      .line_len = len,
+  };
 }
 
 static int part1(const char *input) {
   int acc = 0;
-  char_array_t buf = {0};
-  for (int i = 0;; i++) {
-    char c = input[i];
-    if (!c)
-      break;
-    if (c == '\n') {
-      acc += find_instr(buf);
-      buf.len = 0;
-    } else {
-      DA_APPEND(buf, c);
-    }
+  while (*input) {
+    line_result_t lr = find_instr(input, '\n');
+    acc += lr.mask_size;
+    input += lr.line_len + 1;
   }
-  DA_FREE(buf);
+
   return acc;
 }
 
 static int part2(const char *input) {
-  char_array_t buf = {0};
-  for (int i = 0;; i++) {
-    char c = input[i];
-    if (!c)
-      break;
-    if (c == '\n')
-      continue;
-    DA_APPEND(buf, c);
-  }
-  int acc = find_instr(buf);
-  DA_FREE(buf);
-  return acc;
+  line_result_t lr = find_instr(input, '\0');
+  return lr.mask_size;
 }
 
 result_t day04() {

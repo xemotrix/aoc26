@@ -7,7 +7,7 @@ int main() {
   size_t size = sizeof(res_arr) / sizeof(res_arr[0]);
 
   for (size_t i = 0; i < size; i++) {
-    printf("res day%ld:\n\tpart1: %d\n\tpart2: %d\n", i, res_arr[i].part1,
+    printf("res day%ld:\n\tpart1: %d\n\tpart2: %d\n", i + 1, res_arr[i].part1,
            res_arr[i].part2);
   }
 
