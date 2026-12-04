@@ -17,4 +17,4 @@ aoc: $(OBJ)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -rf src/*.o aoc
+	rm -rf src/*.o utils/*.o aoc
