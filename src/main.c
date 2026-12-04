@@ -2,13 +2,16 @@
 #include "utils.h"
 #include <stdio.h>
 
-int main() {
-  result_t res_arr[] = {day01(), day02(), day03(), day04()};
-  size_t size = sizeof(res_arr) / sizeof(res_arr[0]);
+typedef result_t (*day)(void);
 
-  for (size_t i = 0; i < size; i++) {
-    printf("res day%ld:\n\tpart1: %d\n\tpart2: %d\n", i + 1, res_arr[i].part1,
-           res_arr[i].part2);
+int main() {
+  day days[] = {day01, day02, day03, day04};
+  size_t n_days = sizeof(days) / sizeof(days[0]);
+
+  for (size_t i = 0; i < n_days; i++) {
+    result_t res = days[i]();
+    printf("res day%ld:\n\tpart1: %d\n\tpart2: %d\n", i + 1, res.part1,
+           res.part2);
   }
 
   return 0;

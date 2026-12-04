@@ -1,12 +1,5 @@
 #include "days.h"
-#include <stdbool.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
-#include <utils.h>
-
-DEFARR(char);
 
 static int test_mask(int mask_size, const char *input, char break_char) {
   char mask[mask_size + 1];
