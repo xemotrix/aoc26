@@ -87,10 +87,8 @@ button_t_array_t parse(const char *input) {
     DA_APPEND(btns, btn);
   }
 }
-int n_evals;
 
 static int eval(int num, button_t btn) {
-  n_evals++;
   int aux = 0;
   int digit_multiplier = 1;
   switch (btn.type) {
