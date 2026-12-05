@@ -3,16 +3,24 @@
 #include <stdio.h>
 #include <time.h>
 
-typedef result_t (*day)(void);
+typedef result_t (*day_fn)(const char *);
+
+#define X(day) day,
+const day_fn days[] = {DAYS};
+#undef X
+#define X(day) "input/" #day ".txt",
+const char *inputs[] = {DAYS};
+#undef X
+
+const size_t n_days = sizeof(days) / sizeof(days[0]);
 
 int main() {
-  day days[] = {day01, day02, day03, day04};
-  size_t n_days = sizeof(days) / sizeof(days[0]);
-
   double total_time = 0;
   for (size_t i = 0; i < n_days; i++) {
+    const char *input = read_file(inputs[i]);
+
     clock_t start = clock();
-    result_t res = days[i]();
+    result_t res = days[i](input);
     double elapsed_ms = (double)(clock() - start) / CLOCKS_PER_SEC * 1000;
 
     total_time += elapsed_ms;

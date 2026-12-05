@@ -20,7 +20,7 @@ uint8_t dist_idx[] = {
     ['r'] = 0, ['v'] = 1, ['b'] = 2, ['g'] = 3, ['y'] = 4, ['o'] = 5,
 };
 
-static int part1(char *input) {
+static int part1(const char *input) {
   size_t dist = 0;
   char current = 'r';
   while (1) {
@@ -59,11 +59,9 @@ static int part2(char *input) {
   return part1(input);
 }
 
-result_t day02() {
-  char *input = read_file("input/day02.txt");
-
+result_t day02(const char *input) {
   return (result_t){
       .part1 = part1(input),
-      .part2 = part2(input),
+      .part2 = part2((char *)input),
   };
 }

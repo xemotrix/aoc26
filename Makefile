@@ -3,6 +3,7 @@ HEADERS = $(wildcard src/*.h)
 OBJ = $(C_SOURCES:.c=.o)
 
 CFLAGS = -g -O4 -std=c2x -Iutils/include
+LFLAGS = -lm
 CC=gcc
 
 all: aoc
@@ -11,7 +12,7 @@ run: all
 	./aoc
 
 aoc: $(OBJ)
-	$(CC) -o $@ $^
+	$(CC) -o $@ $^ $(LFLAGS)
 
 %.o: %.c ${HEADERS}
 	$(CC) $(CFLAGS) -c $< -o $@

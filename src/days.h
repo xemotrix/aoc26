@@ -1,6 +1,12 @@
 #include "utils.h"
 
-result_t day01();
-result_t day02();
-result_t day03();
-result_t day04();
+#define DAYS                                                                   \
+  X(day01)                                                                     \
+  X(day02)                                                                     \
+  X(day03)                                                                     \
+  X(day04)                                                                     \
+  X(day05)
+
+#define X(day) result_t day(const char *input);
+DAYS
+#undef X

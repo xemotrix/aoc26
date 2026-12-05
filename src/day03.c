@@ -77,8 +77,7 @@ static board_data_t parse(const char *input) {
   };
 }
 
-result_t day03() {
-  char *input = read_file("input/day03.txt");
+result_t day03(const char *input) {
   board_data_t bd = parse(input);
 
   return (result_t){

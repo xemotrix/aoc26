@@ -1,6 +1,11 @@
 #include "days.h"
 #include <string.h>
 
+typedef struct {
+  int mask_size;
+  int line_len;
+} line_result_t;
+
 static int test_mask(int mask_size, const char *input, char break_char) {
   char mask[mask_size + 1];
   memset(mask, 0, mask_size + 1);
@@ -34,11 +39,6 @@ static int test_mask(int mask_size, const char *input, char break_char) {
   return i;
 }
 
-typedef struct {
-  int mask_size;
-  int line_len;
-} line_result_t;
-
 static line_result_t find_instr(const char *input, char break_char) {
   int mask_size = 1;
   int len;
@@ -67,9 +67,7 @@ static int part2(const char *input) {
   return lr.mask_size;
 }
 
-result_t day04() {
-  char *input = read_file("input/day04.txt");
-
+result_t day04(const char *input) {
   return (result_t){
       .part1 = part1(input),
       .part2 = part2(input),

@@ -28,6 +28,11 @@
     (xs).cap = 0;                                                              \
   } while (0)
 
-DEFARR(int);
+#define DA_INIT_CAP(type, capacity)                                            \
+  ((type##_array_t){                                                           \
+      .elts = malloc(sizeof(type) * (capacity)),                               \
+      .len = 0,                                                                \
+      .cap = (capacity),                                                       \
+  })
 
 #endif

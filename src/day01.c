@@ -64,9 +64,7 @@ static int part2() {
   return res;
 }
 
-result_t day01() {
-  char *input = read_file("input/day01.txt");
-
+result_t day01(const char *input) {
   char c;
   int acc = 0;
   while ((c = *input++)) {

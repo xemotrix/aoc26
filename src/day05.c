@@ -161,8 +161,7 @@ static int calc_combis(button_t_array_t btns, size_t n_elts) {
 static int part1(button_t_array_t btns) { return calc_combis(btns, 3); }
 static int part2(button_t_array_t btns) { return calc_combis(btns, 0); }
 
-result_t day05() {
-  char *input = read_file("input/day05.txt");
+result_t day05(const char *input) {
   button_t_array_t buttons = parse(input);
 
   int r1 = part1(buttons);
