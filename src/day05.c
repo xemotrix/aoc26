@@ -167,6 +167,7 @@ result_t day05(const char *input) {
   memset(seen, 0, MAX_NUM);
   memset(evaluated, 0, MAX_NUM);
   int r2 = part2(buttons);
+  DA_FREE(buttons);
 
   return (result_t){
       .part1 = r1,

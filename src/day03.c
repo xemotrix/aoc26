@@ -81,8 +81,12 @@ static board_data_t parse(const char *input) {
 result_t day03(const char *input) {
   board_data_t bd = parse(input);
 
+  int r1 = count_squares(bd, cond_part1);
+  int r2 = count_squares(bd, cond_part2);
+  DA_FREE(bd.points);
+
   return (result_t){
-      .part1 = count_squares(bd, cond_part1),
-      .part2 = count_squares(bd, cond_part2),
+      .part1 = r1,
+      .part2 = r2,
   };
 }
