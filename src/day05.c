@@ -1,4 +1,5 @@
 #include "days.h"
+#include <dynamic_array.h>
 #include <math.h>
 #include <string.h>
 

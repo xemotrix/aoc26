@@ -1,4 +1,7 @@
-#include "utils.h"
+#ifndef DAYS_H
+#define DAYS_H
+
+#include <result.h>
 
 #define DAYS                                                                   \
   X(day01)                                                                     \
@@ -10,3 +13,5 @@
 #define X(day) result_t day(const char *input);
 DAYS
 #undef X
+
+#endif

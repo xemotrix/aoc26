@@ -1,10 +1,11 @@
 #include "days.h"
+#include <dynamic_array.h>
+#include <point.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <utils.h>
 
 DEFARR(point_t);
 typedef struct {
