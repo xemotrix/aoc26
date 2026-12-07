@@ -9,7 +9,8 @@
   X(day03)                                                                     \
   X(day04)                                                                     \
   X(day05)                                                                     \
-  X(day06)
+  X(day06)                                                                     \
+  X(day07)
 
 #define X(day) result_t day(const char *input);
 DAYS

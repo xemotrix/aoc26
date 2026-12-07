@@ -7,5 +7,6 @@ typedef struct {
 } point_t;
 
 bool point_eq(point_t a, point_t b);
+point_t point_add(point_t a, point_t b);
 
 #endif
