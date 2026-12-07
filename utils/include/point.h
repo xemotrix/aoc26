@@ -6,4 +6,6 @@ typedef struct {
   int y;
 } point_t;
 
+bool point_eq(point_t a, point_t b);
+
 #endif

@@ -1,6 +1,6 @@
 #include "days.h"
 #include <dynamic_array.h>
-#include <math.h>
+#include <parsing.h>
 #include <string.h>
 
 #define MAX_NUM 9999
@@ -33,15 +33,6 @@ typedef struct {
 
 DEFARR(button_t);
 
-static int parse_digit(const char **input) {
-  int num = atoi(*input);
-  if (num)
-    *input += (int)log10((double)num) + 1;
-  else
-    (*input)++;
-  return num;
-}
-
 button_t_array_t parse(const char *input) {
   button_t_array_t btns = {0};
   for (;; input++) {
@@ -56,12 +47,12 @@ button_t_array_t parse(const char *input) {
       continue;
     case '*':
       input++;
-      int num = parse_digit(&input);
+      int num = parse_int(&input);
       btn = (button_t){.type = multiply, .multiply = num};
       break;
     case '/':
       input++;
-      num = parse_digit(&input);
+      num = parse_int(&input);
       btn = (button_t){.type = divide, .divide = num};
       break;
     case 'o':
@@ -75,13 +66,13 @@ button_t_array_t parse(const char *input) {
         input++;
       break;
     default:
-      num = parse_digit(&input);
+      num = parse_int(&input);
       if (*input != '-') {
         btn = (button_t){.type = append, .append = num};
         break;
       }
       input += 2;
-      int num_b = parse_digit(&input);
+      int num_b = parse_int(&input);
       btn = (button_t){.type = replace, .replace = {.a = num, .b = num_b}};
     }
     DA_APPEND(btns, btn);
