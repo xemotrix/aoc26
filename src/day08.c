@@ -6,7 +6,6 @@
 #include <parsing.h>
 #include <point.h>
 #include <stdint.h>
-#include <stdio.h>
 #include <string.h>
 
 #define MAX_INITIAL_SEED 16
@@ -17,6 +16,8 @@ typedef struct {
   int64_t len;
 } data_t;
 
+// calculates for a given char position c_pos the position where
+// it was copied from. 1 indexed
 static int64_t calc_prev(int64_t c_pos, int init_len) {
   double c = (double)c_pos;
   int64_t n = (int64_t)ceil((-1 + sqrt(1 + 4 * 2 * (c - init_len))) / 2);
