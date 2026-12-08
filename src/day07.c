@@ -5,6 +5,8 @@
 #include <parsing.h>
 #include <point.h>
 
+#include <math.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -305,18 +307,128 @@ static int part1(node_t_array_t nodes) {
   return 0;
 }
 
-static int part2(node_t_array_t nodes) {
-  node_t *shovel = 0;
+typedef struct {
+  int64_t *coeffs;
+} equation_t;
+
+DEFARR(equation_t);
+
+static int find_index_by_ptr(node_t *n) {
   for (int i = 0; i < nodes.len; i++) {
-    node_t *n = &nodes.elts[i];
-    if (strncmp(n->id, "X", MAX_ID_LEN) == 0) {
-      find_point(n);
-      shovel = n;
+    if (n == &nodes.elts[i])
+      return i;
+  }
+  assert(false);
+}
+
+static int64_t gcd(int64_t a, int64_t b) {
+  a = llabs(a);
+  b = llabs(b);
+  while (b) {
+    int64_t t = a % b;
+    a = b;
+    b = t;
+  }
+  return a;
+}
+
+static void substitute_eq(equation_t eq_a, equation_t eq_b) {
+  int target_var = -1;
+  int64_t target_coeff_a = 0;
+  int64_t target_coeff_b = 0;
+  for (int i = 0; i < nodes.len; i++) {
+    if (eq_a.coeffs[i]) {
+      target_var = i;
+      target_coeff_a = eq_a.coeffs[i];
+      target_coeff_b = eq_b.coeffs[i];
+      break;
     }
   }
 
-  if (shovel)
-    print_node(*shovel);
+  if (target_var == -1) {
+    assert(eq_a.coeffs[nodes.len] == 0);
+    return;
+  }
+
+  if (target_coeff_b == 0)
+    return;
+
+  int n_coeffs = 0;
+  int last_coeff = 0;
+  for (int i = 0; i < nodes.len + 1; i++) {
+    int64_t gcd_val = gcd(target_coeff_a, target_coeff_b);
+    target_coeff_a /= gcd_val;
+    target_coeff_b /= gcd_val;
+    eq_b.coeffs[i] =
+        eq_b.coeffs[i] * target_coeff_a - eq_a.coeffs[i] * target_coeff_b;
+    if (i < nodes.len && eq_b.coeffs[i]) {
+      n_coeffs++;
+      last_coeff = i;
+    }
+  }
+  if (n_coeffs == 1)
+    printf("found: %s == %ld\n", nodes.elts[last_coeff].id,
+           eq_b.coeffs[nodes.len] / eq_b.coeffs[last_coeff]);
+}
+
+static int part2(node_t_array_t nodes) {
+  int x_idx = 0;
+  for (int i = 0; i < nodes.len; i++) {
+    if (strncmp(nodes.elts[i].id, "X", MAX_ID_LEN) == 0) {
+      x_idx = i;
+      break;
+    }
+  }
+  equation_t_array_t eqs = {0};
+  for (int i = 0; i < nodes.len; i++) {
+    node_t *n = &nodes.elts[i];
+    if (n->known) {
+      equation_t eq = {.coeffs = calloc(nodes.len + 1, sizeof(int64_t))};
+      eq.coeffs[i] = 1;
+      eq.coeffs[nodes.len] = n->point.y;
+      DA_APPEND(eqs, eq);
+    }
+
+    if (!n->rule)
+      continue;
+    rule_t *r = n->rule;
+    while (r) {
+      equation_t eq = {.coeffs = calloc(nodes.len + 1, sizeof(int64_t))};
+      if (r->type == RULE_TYPE_OFFSET) {
+        eq.coeffs[i] = 1;
+        eq.coeffs[find_index_by_ptr(r->offset.ref)] = -1;
+        eq.coeffs[nodes.len] = r->offset.offset.y;
+      }
+      if (r->type == RULE_TYPE_BETWEEN) {
+        eq.coeffs[i] = 2;
+        eq.coeffs[find_index_by_ptr(r->between.ref_a)] = -1;
+        eq.coeffs[find_index_by_ptr(r->between.ref_b)] = -1;
+        eq.coeffs[nodes.len] = 0;
+      }
+      DA_APPEND(eqs, eq);
+      r = r->next;
+    }
+  }
+
+  for (int j = 0; j < eqs.len; j++) {
+    equation_t target = eqs.elts[j];
+    for (int i = 0; i < eqs.len; i++) {
+      if (i != j)
+        substitute_eq(target, eqs.elts[i]);
+    }
+  }
+
+  printf("\n\n");
+  for (int i = 0; i < eqs.len; i++) {
+    if (eqs.elts[i].coeffs[x_idx]) {
+      for (int j = 0; j < nodes.len; j++) {
+        if (eqs.elts[i].coeffs[j])
+          printf("%+ld*%s ", eqs.elts[i].coeffs[j], nodes.elts[j].id);
+      }
+      printf(" = %ld\n", eqs.elts[i].coeffs[nodes.len]);
+    }
+  }
+
   return 0;
 }
 
@@ -325,6 +437,9 @@ result_t day07(const char *input) {
 
   for (int i = 0; i < nodes.len; i++) {
     find_point(&nodes.elts[i]);
+  }
+  for (int i = 0; i < nodes.len; i++) {
+    print_node(nodes.elts[i]);
   }
 
   int r1 = part1(nodes);
@@ -335,3 +450,6 @@ result_t day07(const char *input) {
       .part2 = r2,
   };
 }
+
+// x = 13231
+// y = 15187
