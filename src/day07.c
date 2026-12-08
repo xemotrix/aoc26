@@ -366,12 +366,9 @@ static void substitute_eq(equation_t eq_a, equation_t eq_b) {
       last_coeff = i;
     }
   }
-  // if (n_coeffs == 1)
-  //   printf("found: %s == %ld\n", nodes.elts[last_coeff].id,
-  //          eq_b.coeffs[nodes.len] / eq_b.coeffs[last_coeff]);
 }
 
-static int part2(node_t_array_t nodes) {
+static int solve(node_t_array_t nodes, int (*coord_fn)(point_t)) {
   int x_idx = 0;
   for (int i = 0; i < nodes.len; i++) {
     if (strncmp(nodes.elts[i].id, "X", MAX_ID_LEN) == 0) {
@@ -385,7 +382,7 @@ static int part2(node_t_array_t nodes) {
     if (n->known) {
       equation_t eq = {.coeffs = calloc(nodes.len + 1, sizeof(int64_t))};
       eq.coeffs[i] = 1;
-      eq.coeffs[nodes.len] = n->point.y;
+      eq.coeffs[nodes.len] = coord_fn(n->point);
       DA_APPEND(eqs, eq);
     }
 
@@ -397,7 +394,7 @@ static int part2(node_t_array_t nodes) {
       if (r->type == RULE_TYPE_OFFSET) {
         eq.coeffs[i] = 1;
         eq.coeffs[find_index_by_ptr(r->offset.ref)] = -1;
-        eq.coeffs[nodes.len] = r->offset.offset.y;
+        eq.coeffs[nodes.len] = coord_fn(r->offset.offset);
       }
       if (r->type == RULE_TYPE_BETWEEN) {
         eq.coeffs[i] = 2;
@@ -417,8 +414,23 @@ static int part2(node_t_array_t nodes) {
         substitute_eq(target, eqs.elts[i]);
     }
   }
+  for (int i = 0; i < eqs.len; i++) {
+    if (eqs.elts[i].coeffs[x_idx]) {
+      int64_t res = eqs.elts[i].coeffs[nodes.len] / eqs.elts[i].coeffs[x_idx];
+      return res;
+    }
+  }
+  assert(false && "unreachable");
+}
 
-  return 0;
+static int get_x(point_t p) { return p.x; }
+static int get_y(point_t p) { return p.y; }
+
+static point_t part2(node_t_array_t nodes) {
+  return (point_t){
+      .x = solve(nodes, get_x),
+      .y = solve(nodes, get_y),
+  };
 }
 
 void day07(const char *input, char *out1, char *out2) {
@@ -429,11 +441,8 @@ void day07(const char *input, char *out1, char *out2) {
   }
 
   point_t r1 = part1(nodes);
-  int r2 = part2(nodes);
+  point_t r2 = part2(nodes);
 
   sprintf(out1, "%d,%d", r1.x, r1.y);
-  sprintf(out2, "damn");
+  sprintf(out2, "%d,%d", r2.x, r2.y);
 }
-
-// x = 13231
-// y = 15187
