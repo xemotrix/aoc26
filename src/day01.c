@@ -64,7 +64,7 @@ static int part2() {
   return res;
 }
 
-result_t day01(const char *input) {
+void day01(const char *input, char *out1, char *out2) {
   char c;
   int acc = 0;
   while ((c = *input++)) {
@@ -76,9 +76,8 @@ result_t day01(const char *input) {
     acc *= 10;
     acc += (int)(c - '0');
   }
-
-  return (result_t){
-      .part1 = part1(),
-      .part2 = part2(),
-  };
+  int r1 = part1();
+  int r2 = part2();
+  sprintf(out1, "%d", r1);
+  sprintf(out2, "%d", r2);
 }

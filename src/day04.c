@@ -1,4 +1,5 @@
 #include "days.h"
+#include <stdio.h>
 #include <string.h>
 
 typedef struct {
@@ -67,9 +68,10 @@ static int part2(const char *input) {
   return lr.mask_size;
 }
 
-result_t day04(const char *input) {
-  return (result_t){
-      .part1 = part1(input),
-      .part2 = part2(input),
-  };
+void day04(const char *input, char *out1, char *out2) {
+  int r1 = part1(input);
+  int r2 = part2(input);
+
+  sprintf(out1, "%d", r1);
+  sprintf(out2, "%d", r2);
 }

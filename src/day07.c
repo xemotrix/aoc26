@@ -292,7 +292,7 @@ static point_t find_point(node_t *node) {
   return node->point;
 }
 
-static int part1(node_t_array_t nodes) {
+static point_t part1(node_t_array_t nodes) {
   node_t *shovel = 0;
   for (int i = 0; i < nodes.len; i++) {
     node_t *n = &nodes.elts[i];
@@ -303,8 +303,8 @@ static int part1(node_t_array_t nodes) {
   }
 
   if (shovel)
-    print_node(*shovel);
-  return 0;
+    return shovel->point;
+  assert(false && "unreachable");
 }
 
 typedef struct {
@@ -366,9 +366,9 @@ static void substitute_eq(equation_t eq_a, equation_t eq_b) {
       last_coeff = i;
     }
   }
-  if (n_coeffs == 1)
-    printf("found: %s == %ld\n", nodes.elts[last_coeff].id,
-           eq_b.coeffs[nodes.len] / eq_b.coeffs[last_coeff]);
+  // if (n_coeffs == 1)
+  //   printf("found: %s == %ld\n", nodes.elts[last_coeff].id,
+  //          eq_b.coeffs[nodes.len] / eq_b.coeffs[last_coeff]);
 }
 
 static int part2(node_t_array_t nodes) {
@@ -418,37 +418,21 @@ static int part2(node_t_array_t nodes) {
     }
   }
 
-  printf("\n\n");
-  for (int i = 0; i < eqs.len; i++) {
-    if (eqs.elts[i].coeffs[x_idx]) {
-      for (int j = 0; j < nodes.len; j++) {
-        if (eqs.elts[i].coeffs[j])
-          printf("%+ld*%s ", eqs.elts[i].coeffs[j], nodes.elts[j].id);
-      }
-      printf(" = %ld\n", eqs.elts[i].coeffs[nodes.len]);
-    }
-  }
-
   return 0;
 }
 
-result_t day07(const char *input) {
+void day07(const char *input, char *out1, char *out2) {
   parse(input);
 
   for (int i = 0; i < nodes.len; i++) {
     find_point(&nodes.elts[i]);
   }
-  for (int i = 0; i < nodes.len; i++) {
-    print_node(nodes.elts[i]);
-  }
 
-  int r1 = part1(nodes);
+  point_t r1 = part1(nodes);
   int r2 = part2(nodes);
 
-  return (result_t){
-      .part1 = r1,
-      .part2 = r2,
-  };
+  sprintf(out1, "%d,%d", r1.x, r1.y);
+  sprintf(out2, "damn");
 }
 
 // x = 13231

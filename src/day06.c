@@ -193,7 +193,7 @@ static int part1(grid_t grid) {
   return grid_arr[grid.side_len / 2][grid.side_len / 2];
 }
 
-static void part2(grid_t grid) {
+static point_t part2(grid_t grid) {
   int target_flip = 0;
   int target_rot = 0;
   point_t target_offset;
@@ -241,18 +241,15 @@ part2_end:
     target = rotate_cw(target, grid.side_len);
   target.x += target_offset.x;
   target.y += target_offset.y;
-  printf("    day6 part2: (%d,%d)\n", target.x, target.y);
+  return target;
 }
 
-result_t day06(const char *input) {
+void day06(const char *input, char *out1, char *out2) {
   grid_t grid = parse(input);
   int r1 = part1(grid);
-  part2(grid);
-
+  point_t r2 = part2(grid);
   free(grid.grid);
 
-  return (result_t){
-      .part1 = r1,
-      .part2 = 0,
-  };
+  sprintf(out1, "%d", r1);
+  sprintf(out2, "%d,%d", r2.x, r2.y);
 }

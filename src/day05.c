@@ -1,6 +1,7 @@
 #include "days.h"
 #include <dynamic_array.h>
 #include <parsing.h>
+#include <stdio.h>
 #include <string.h>
 
 #define MAX_NUM 9999
@@ -151,7 +152,7 @@ static int calc_combis(button_t_array_t btns, size_t n_elts) {
 static int part1(button_t_array_t btns) { return calc_combis(btns, 3); }
 static int part2(button_t_array_t btns) { return calc_combis(btns, 0); }
 
-result_t day05(const char *input) {
+void day05(const char *input, char *out1, char *out2) {
   button_t_array_t buttons = parse(input);
 
   int r1 = part1(buttons);
@@ -160,8 +161,6 @@ result_t day05(const char *input) {
   int r2 = part2(buttons);
   DA_FREE(buttons);
 
-  return (result_t){
-      .part1 = r1,
-      .part2 = r2,
-  };
+  sprintf(out1, "%d", r1);
+  sprintf(out2, "%d", r2);
 }

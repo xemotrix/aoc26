@@ -60,9 +60,9 @@ static int part2(char *input) {
   return part1(input);
 }
 
-result_t day02(const char *input) {
-  return (result_t){
-      .part1 = part1(input),
-      .part2 = part2((char *)input),
-  };
+void day02(const char *input, char *out1, char *out2) {
+  int r1 = part1(input);
+  int r2 = part2((char *)input);
+  sprintf(out1, "%d", r1);
+  sprintf(out2, "%d", r2);
 }
